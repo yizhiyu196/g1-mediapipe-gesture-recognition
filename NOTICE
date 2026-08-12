@@ -1,0 +1,9 @@
+G1 MediaPipe Gesture Recognition
+Copyright 2026 The G1 MediaPipe Gesture Recognition Contributors
+
+This product uses MediaPipe software developed by Google LLC and
+distributed under the Apache License, Version 2.0.
+
+The bundled Hand Landmarker model is distributed by Google as part of
+the MediaPipe model assets. See 第三方组件说明.md for its source and model card.
+

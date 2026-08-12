@@ -1,0 +1,6 @@
+# 直接安装到 g1_vision 环境；MediaPipe 会安装其余运行时依赖。
+mediapipe==1.0.0
+numpy==2.4.4
+opencv-contrib-python==5.0.0.93
+PyYAML==6.0.3
+pyzmq==27.1.0

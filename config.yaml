@@ -1,0 +1,89 @@
+hand_landmarker:
+  num_hands: 2
+  min_hand_detection_confidence: 0.50
+  min_hand_presence_confidence: 0.50
+  min_tracking_confidence: 0.60
+
+single_frame_quality:
+  min_hand_span: 0.15
+  min_edge_margin: 0.01
+
+realtime:
+  source: 0
+  width: 1280
+  height: 720
+  camera_fps: 30
+  headless_frames: 120
+  max_read_failures: 5
+  output_dir: outputs/realtime
+
+hand_features:
+  min_hand_scale: 0.04
+  min_edge_margin: 0.01
+  extended_pip_angle: 150.0
+  extended_dip_angle: 145.0
+  curled_pip_angle: 135.0
+  curled_tip_margin: 0.10
+
+hand_tracker:
+  max_match_distance: 1.50
+  max_missing_frames: 10
+  similar_area_ratio: 0.85
+
+heart_rule:
+  min_curled_non_index_fingers: 2
+  min_index_pip_angle: 50.0
+  max_index_pip_angle: 170.0
+  min_index_dip_angle: 140.0
+  max_tightly_curled_index_pip_angle: 70.0
+  min_index_tip_to_wrist: 0.90
+  min_foreshortened_index_dip_angle: 105.0
+  min_foreshortened_index_tip_to_wrist: 0.65
+  max_foreshortened_index_tip_to_wrist: 1.10
+  min_thumb_to_index_tip_distance: 0.25
+  max_thumb_to_index_distance: 0.42
+  min_thumb_to_palm_distance: 0.44
+  max_thumb_to_palm_distance: 1.10
+  max_thumb_index_z_gap: 0.35
+
+wave_rule:
+  window_ms: 2000
+  max_sample_gap_ms: 200
+  min_duration_ms: 500
+  min_samples: 12
+  min_straight_finger_count: 4
+  min_finger_straightness: 0.82
+  min_fingertip_convergence_ratio: 1.30
+  min_open_palm_ratio: 0.70
+  min_motion_suppression_span: 0.80
+  min_trajectory_span: 0.90
+  min_direction_changes: 2
+  min_direction_excursion: 0.35
+
+handshake_rule:
+  min_straight_finger_count: 4
+  min_finger_straightness: 0.82
+  max_adjacent_fingertip_distance: 0.80
+  max_fingertip_span: 1.10
+  min_foreshortened_palm_ratio: 4.00
+  max_foreshortened_adjacent_distance: 1.00
+  max_foreshortened_fingertip_span: 1.30
+  max_compact_aspect_adjacent_distance: 0.32
+  max_compact_aspect_fingertip_span: 0.70
+  max_compact_fingertip_convergence_ratio: 1.15
+  max_fingertip_convergence_ratio: 1.28
+  min_borderline_thumb_to_palm_distance: 1.25
+  min_thumb_to_palm_distance: 0.34
+
+gesture_state_machine:
+  heart_confirm_ms: 350
+  wave_confirm_ms: 100
+  handshake_confirm_ms: 600
+  candidate_window_ms: 700
+  heart_min_candidate_samples: 6
+  wave_min_candidate_samples: 12
+  handshake_min_candidate_samples: 12
+  min_candidate_ratio: 0.6666666666666666
+  max_candidate_gap_ms: 200
+  cooldown_ms: 5000
+  release_ms: 500

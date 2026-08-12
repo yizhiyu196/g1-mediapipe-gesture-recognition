@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# 将 Bazel 输出、依赖缓存和并行度限制在 G1 GPU 构建目录内。
+
+set -euo pipefail
+
+readonly BUILD_ROOT="/home/unitree/mediapipe_gpu_build_0_10_9"
+readonly BAZEL_REAL="$BUILD_ROOT/bin/bazel-real"
+
+if [[ "${1:-}" == "--version" ]]; then
+    exec "$BAZEL_REAL" --version
+fi
+
+if [[ "${1:-}" == "build" ]]; then
+    shift
+    exec "$BAZEL_REAL" \
+        --output_user_root="$BUILD_ROOT/bazel_cache" \
+        build \
+        --jobs=4 \
+        --local_ram_resources=8192 \
+        --repository_cache="$BUILD_ROOT/repository_cache" \
+        "$@"
+fi
+
+exec "$BAZEL_REAL" \
+    --output_user_root="$BUILD_ROOT/bazel_cache" \
+    "$@"

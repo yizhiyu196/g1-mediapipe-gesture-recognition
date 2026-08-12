@@ -1,0 +1,27 @@
+diff --git a/foreign_cc/built_tools/ninja_build.bzl b/foreign_cc/built_tools/ninja_build.bzl
+--- a/foreign_cc/built_tools/ninja_build.bzl
++++ b/foreign_cc/built_tools/ninja_build.bzl
+@@ -12,13 +12,17 @@ load("//foreign_cc/private/framework:platform.bzl", "os_name")
+ 
+ def _ninja_tool_impl(ctx):
+     py_toolchain = ctx.toolchains["@rules_python//python:toolchain_type"]
++    py_runtime = py_toolchain.py3_runtime
+ 
+-    additional_tools = depset(
+-        [py_toolchain.py3_runtime.interpreter],
+-        transitive = [py_toolchain.py3_runtime.files],
+-    )
+-
+-    absolute_py_interpreter_path = absolutize(ctx.workspace_name, py_toolchain.py3_runtime.interpreter.path, True)
++    if py_runtime.interpreter != None:
++        additional_tools = depset(
++            [py_runtime.interpreter],
++            transitive = [py_runtime.files] if py_runtime.files != None else [],
++        )
++        absolute_py_interpreter_path = absolutize(ctx.workspace_name, py_runtime.interpreter.path, True)
++    else:
++        additional_tools = depset()
++        absolute_py_interpreter_path = py_runtime.interpreter_path
+ 
+     script = [
+         "{} ./configure.py --bootstrap".format(absolute_py_interpreter_path),

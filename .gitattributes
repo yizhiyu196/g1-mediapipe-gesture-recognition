@@ -1,0 +1,19 @@
+# 默认识别文本文件，确保跨平台检出稳定
+* text=auto
+
+# Python、文档、配置、Linux 脚本和补丁统一使用 LF
+*.py text eol=lf
+*.md text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.txt text eol=lf
+*.sh text eol=lf
+*.diff text eol=lf
+gpu_build_tools/bazel text eol=lf
+LICENSE text eol=lf
+NOTICE text eol=lf
+
+# Windows askpass 脚本使用 CRLF，模型按二进制处理
+*.cmd text eol=crlf
+*.task binary
+

@@ -1,0 +1,44 @@
+diff --git a/third_party/BUILD b/third_party/BUILD
+--- a/third_party/BUILD
++++ b/third_party/BUILD
+@@ -51,6 +51,13 @@ config_setting(
+     visibility = ["//visibility:public"],
+ )
+ 
++config_setting(
++    name = "opencv_linux_aarch64",
++    values = {
++        "cpu": "aarch64",
++    },
++)
++
+ config_setting(
+     name = "opencv_ios_arm64_source_build",
+     define_values = {
+@@ -159,5 +166,7 @@ cmake(
+     cache_entries = {
+         "CMAKE_BUILD_TYPE": "Release",
++        # ARM64 Carotene 静态库必须进入 rules_foreign_cc 声明的标准库目录。
++        "OPENCV_3P_LIB_INSTALL_PATH": "lib",
+         # The module list is always sorted alphabetically so that we do not
+         # cause a rebuild when changing the link order.
+         "BUILD_LIST": ",".join(sorted(OPENCV_MODULES)),
+@@ -242,10 +252,15 @@ cmake(
+         "//conditions:default": ["libopencv_%s.so.%s" % (module, OPENCV_SO_VERSION) for module in OPENCV_MODULES],
+     }) if OPENCV_SHARED_LIBS else None,
+-    out_static_libs = [
+-        "libopencv_%s.a" % module
+-        for module in OPENCV_MODULES
+-    ] if not OPENCV_SHARED_LIBS else None,
++    out_static_libs = (
++        [
++            "libopencv_%s.a" % module
++            for module in OPENCV_MODULES
++        ] + select({
++            ":opencv_linux_aarch64": ["libtegra_hal.a"],
++            "//conditions:default": [],
++        })
++    ) if not OPENCV_SHARED_LIBS else None,
+ )
+ 
+ alias(
